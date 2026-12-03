@@ -61,7 +61,7 @@
 
 ## Check 6: Product category completeness
 
-**Finding:** About 610 products (1.85% of 32,951) have no category. [FILL: number of products with 'Not Translated' status from your result] products have a category with no English translation. About 98% of products are fine.
+**Finding:** About 610 products (1.85% of 32,951) have no category. 13 products have a category with no English translation. About 98% of products are fine.
 **Impact:** An `INNER JOIN` to the translation table would silently drop these products and their sales from category-level revenue.
 **Action:** Always `LEFT JOIN`. Use `COALESCE(english_name, original_name, 'unknown')` as the category label.
 
@@ -73,7 +73,7 @@
 
 ## Check 8: Zero-value payments
 
-**Finding:** All 9 rows have `payment_value = 0` exactly. None are negative, so there are no refunds in the data. The 3 `not_defined` rows belong to canceled orders. The other 6 rows are payment_type [FILL: payment_type from your Check 8 result].
+**Finding:** All 9 rows have `payment_value = 0` exactly. None are negative, so there are no refunds in the data. The 3 `not_defined` rows belong to canceled orders. The other 6 rows are payment_type voucher.
 **Impact:** `SUM` of payments is unaffected. `COUNT` and `AVG` of payments are distorted if these rows are included.
 **Action:** Keep rows. Filter `payment_value > 0` for payment-method and average-payment analysis. Compute revenue from `order_items`, not from `order_payments`.
 
