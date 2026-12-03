@@ -3,6 +3,7 @@
 An end-to-end SQL project on a real Brazilian e-commerce marketplace. I loaded 9 raw tables (about 100,000 orders) into PostgreSQL, validated the data with 10 quality checks, and answered 11 business questions on sales, delivery, customer reviews, payments, sellers and customers.
 
 **Tools:** PostgreSQL, pgAdmin, SQL (CTEs, window functions, joins), Git and GitHub
+
 **Currency:** All amounts are in Brazilian Real (BRL).
 
 ![ER Diagram](images/olist_er_diagram.svg)
